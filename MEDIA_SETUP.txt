@@ -1,0 +1,22 @@
+Birthday Website Media Setup
+
+Put your final files in these folders with these exact names:
+
+1) Photos (for polaroid gallery)
+- assets/images/photo-1.jpg
+- assets/images/photo-2.jpg
+- assets/images/photo-3.jpg
+- assets/images/photo-4.jpg
+
+2) Video section
+- assets/video/memory.mp4
+- assets/images/video-poster.jpg (optional poster image)
+
+3) Audio files
+- assets/audio/song.mp3 (background music)
+- assets/audio/voice-message.mp3 (voice message)
+
+Notes:
+- You can keep original files anywhere, then copy/rename them to the names above.
+- If you want more gallery photos, tell me and I will expand the layout.
+- If your audio file is not mp3, tell me extension and I will update code.

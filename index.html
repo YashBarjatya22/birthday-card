@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khushi's Birthday Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>    
+  <div id="sparkleField" aria-hidden="true"></div>
+
+  <button id="musicToggle" class="music-toggle" aria-label="Toggle background music">Play Music</button>
+
+  <audio id="bgMusic" loop preload="none">
+    <source src="assets/audio/song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div id="intro" class="intro-screen">
+    <div class="intro-glass">
+      <p class="intro-line" id="typingLine"></p>
+      <button id="startJourney" class="start-btn">Start the Journey</button>
+    </div>
+  </div>
+
+  <main id="journey" class="journey hidden">
+    <header class="hero reveal" data-parallax="0.18">
+      <div class="hero-layer"></div>
+      <div class="hero-content glass-panel">
+        <p class="eyebrow">A Story for Khushi</p>
+        <h1>Happy 22nd Birthday, Khushi</h1>
+        <p class="hero-copy">This little world is stitched with feelings, memories, and all the tiny moments that still glow in my heart.</p>
+      </div>
+    </header>
+
+    <section id="birthdayWish" class="section reveal cinematic">
+      <h2>BIRTHDAY WISH BY SUJAL</h2>
+      <p class="section-subtitle">Press play and relive the feeling.</p>
+      <div class="video-shell glass-panel">
+        <video id="wishVideo" controls playsinline preload="metadata" poster="assets/images/video-poster.jpg">
+          <source src="assets/video/birthday-wish.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <div class="cinematic-overlay">Birthday Wish</div>
+      </div>
+    </section>
+
+    <!-- Timeline section removed per user request -->
+
+    <section id="gallery" class="section reveal">
+      <h2>Photo Gallery</h2>
+      <p class="section-subtitle">Polaroids from our favorite frames.</p>
+      <div class="polaroid-grid">
+        <figure class="polaroid" data-caption="Add your caption here.">
+          <img src="assets/images/photo-1.jpg" alt="Memory 1 placeholder" loading="lazy" />
+          <figcaption>Moment 01</figcaption>
+        </figure>
+        <figure class="polaroid" data-caption="Add your caption here.">
+          <img src="assets/images/photo-2.jpg" alt="Memory 2 placeholder" loading="lazy" />
+          <figcaption>Moment 02</figcaption>
+        </figure>
+        <figure class="polaroid" data-caption="Add your caption here.">
+          <img src="assets/images/photo-3.jpg" alt="Memory 3 placeholder" loading="lazy" />
+          <figcaption>Moment 03</figcaption>
+        </figure>
+        <figure class="polaroid" data-caption="Add your caption here.">
+          <img src="assets/images/photo-4.jpg" alt="Memory 4 placeholder" loading="lazy" />
+          <figcaption>Moment 04</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="video" class="section reveal cinematic">
+      <h2>Video Gallery</h2>
+      <p class="section-subtitle">Press play and relive the feeling.</p>
+      <div class="video-shell glass-panel">
+        <video id="memoryVideo" controls playsinline preload="metadata" poster="assets/images/video-poster.jpg">
+          <source src="assets/video/memory.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <div class="cinematic-overlay">Cinematic Memory Reel</div>
+      </div>
+    </section>
+
+    <section id="voice" class="section reveal">
+      <h2>SPECIAL BIRTHDAY DANCE FOR YOU</h2>
+      <p class="section-subtitle">Watch this specially for you.</p>
+      <div class="video-shell glass-panel">
+        <video id="danceVideo" controls playsinline preload="metadata" poster="assets/images/video-poster.jpg">
+          <source src="assets/video/dance.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <div class="cinematic-overlay">Special Dance Video</div>
+      </div>
+    </section>
+
+    <section id="surprise" class="section reveal surprise">
+      <h2>Surprise Section</h2>
+      <p class="section-subtitle">There is one more thing waiting.</p>
+      <button id="unlockSurprise" class="start-btn">Unlock Surprise</button>
+      <div id="surpriseQuiz" class="surprise-quiz glass-panel hidden">
+        <p class="quiz-question">What gifts do you want? 🎁</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-answer="1">👠 Shoes</button>
+          <button class="quiz-option" data-answer="2">👗 Clothes</button>
+          <button class="quiz-option" data-answer="3">🍵 Matcha</button>
+          <button class="quiz-option" data-answer="4">✨ All of the above</button>
+        </div>
+      </div>
+      <div id="surpriseMessage" class="surprise-message glass-panel hidden">
+        <p id="surpriseTyping"></p>
+      </div>
+    </section>
+
+    <section id="finale" class="section reveal finale">
+      <h2>Birthday Wish Finale</h2>
+      <p class="section-subtitle">One last celebration, made just for you.</p>
+      <button id="celebrateBtn" class="start-btn">Celebrate Khushi</button>
+      <p id="finalMessage" class="final-message">Happy Birthday Khushi ❤️</p>
+      <article class="birthday-letter glass-panel">
+        <h3>Happy Birthday, Khushi 🤍</h3>
+        <p>I kept thinking what to write for you... but sach bolu, words kabhi enough lagte hi nahi when it comes to you.. lol</p>
+        <p>Some people just walk into your life and slowly become important without even trying... and you are that person for me. I do not really know what I am to you, and maybe I never asked... but for me, you have always been more than just a friend. In my own quiet way, I have always seen you as my best friend - whether you realize it or not.</p>
+        <p>And yes, we are definitely going again for that strawberry matcha at Taffeta - no excuses this time, pakka. Some moments deserve a part two, right?</p>
+        <p>Bas itna hi chahunga ki tum hamesha happy raho, smile karti raho, and get all the love you truly deserve. Because in some way, your happiness will always mean something to me.</p>
+        <p>Maybe someday you will understand the things I could not say today... or maybe you already do.</p>
+        <p>Till then, just stay the same - because that is exactly what makes you special.</p>
+        <p class="letter-signoff">Happy Birthday once again ✨<br />Always wishing the best for you, Khushi</p>
+      </article>
+    </section>
+
+    <section id="gestureEnd" class="section reveal cinematic">
+      <h2>so how was my little gesture for you</h2>
+      <p class="section-subtitle">One last video for you.</p>
+      <div class="video-shell glass-panel">
+        <video id="gestureVideo" controls playsinline preload="metadata" poster="assets/images/video-poster.jpg">
+          <source src="assets/video/final-gesture.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <div class="cinematic-overlay">For Khushi</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Expanded photo">
+    <button id="closeLightbox" class="close-lightbox" aria-label="Close photo">Close</button>
+    <img id="lightboxImage" src="" alt="Expanded memory" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
